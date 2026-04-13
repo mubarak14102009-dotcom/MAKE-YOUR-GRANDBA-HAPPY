@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفيق الوقت — خدمة مرافقة كبار السن</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-l:#F0D080;--gold-d:#8A6A20;
+  --brown:#3D2B1F;--brown2:#6B4C3B;
+  --bg:#F9F5EE;--white:#fff;
+  --text:#1E150A;--soft:#7A6655;--border:rgba(201,168,76,0.2);
+  --sh:0 4px 24px rgba(61,43,31,0.10);--sh2:0 12px 48px rgba(61,43,31,0.18);
+  --r:16px;--r2:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+.topbar{background:var(--brown);color:rgba(255,255,255,0.8);font-size:13px;padding:8px 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.topbar a{color:var(--gold-l);text-decoration:none;}
+nav.main-nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:90;box-shadow:var(--sh);}
+.nav-logo{font-size:1.4rem;font-weight:900;color:var(--gold-d);padding:1rem 0;display:flex;align-items:center;gap:10px;}
+.nav-links{display:flex;gap:4px;}
+.nav-link{padding:10px 16px;border-radius:var(--r);font-size:14px;font-weight:600;color:var(--soft);cursor:pointer;border:none;background:none;font-family:'Tajawal',sans-serif;transition:all .2s;}
+.nav-link:hover{background:rgba(201,168,76,0.1);color:var(--gold-d);}
+.nav-cta{background:var(--gold-d);color:white;padding:9px 22px;border-radius:999px;font-size:14px;font-weight:700;border:none;cursor:pointer;font-family:'Tajawal',sans-serif;}
+.nav-cta:hover{background:var(--brown);}
+.hero{background:linear-gradient(135deg,var(--brown) 0%,var(--brown2) 55%,#7A5A20 100%);color:white;padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");}
+.hero-badge{display:inline-block;background:rgba(240,208,128,0.15);border:1px solid rgba(240,208,128,0.4);color:var(--gold-l);padding:6px 20px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:1.5rem;}
+.hero h1{font-size:clamp(2rem,5vw,3.8rem);font-weight:900;line-height:1.1;margin-bottom:1rem;}
+.hero h1 em{color:var(--gold-l);font-style:normal;}
+.hero p{font-size:1.1rem;color:rgba(255,255,255,0.75);max-width:520px;margin:0 auto 2.5rem;line-height:1.8;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-gold{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;padding:14px 32px;border-radius:999px;font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:'Tajawal',sans-serif;box-shadow:0 4px 20px rgba(201,168,76,0.4);}
+.btn-gold:hover{transform:translateY(-2px);}
+.btn-outline{background:rgba(255,255,255,0.1);color:white;padding:14px 32px;border-radius:999px;font-size:15px;font-weight:700;border:1.5px solid rgba(255,255,255,0.3);cursor:pointer;font-family:'Tajawal',sans-serif;}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin-top:3rem;flex-wrap:wrap;}
+.hstat-n{font-size:2.2rem;font-weight:900;color:var(--gold-l);}
+.hstat-l{font-size:12px;color:rgba(255,255,255,0.6);margin-top:2px;}
+.badges-section{background:var(--brown);color:white;padding:3rem 2rem;}
+.badges-inner{max-width:1100px;margin:0 auto;}
+.badges-inner h2{font-size:1.4rem;font-weight:900;color:var(--gold-l);margin-bottom:1.5rem;text-align:center;}
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+.badge-item{background:rgba(255,255,255,0.08);border:1px solid rgba(240,208,128,0.2);border-radius:16px;padding:1.2rem;display:flex;align-items:center;gap:12px;position:relative;}
+.badge-icon{font-size:1.6rem;flex-shrink:0;}
+.badge-text{font-size:13px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.4;}
+.add-badge-btn{background:rgba(201,168,76,0.15);border:1.5px dashed rgba(201,168,76,0.4);border-radius:16px;padding:1.2rem;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:var(--gold-l);font-size:13px;font-weight:700;}
+.add-badge-btn:hover{background:rgba(201,168,76,0.25);}
+.section-wrap{max-width:1100px;margin:0 auto;padding:4rem 2rem;}
+.section-head{text-align:center;margin-bottom:3rem;}
+.section-label{font-size:12px;font-weight:700;color:var(--gold-d);text-transform:uppercase;letter-spacing:2px;margin-bottom:.5rem;}
+.section-title{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;}
+.section-sub{font-size:1rem;color:var(--soft);margin-top:.5rem;max-width:500px;margin-inline:auto;line-height:1.7;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+.feat-card{background:var(--white);border-radius:var(--r2);padding:1.8rem;border:1px solid var(--border);box-shadow:var(--sh);transition:all .25s;position:relative;}
+.feat-card:hover{transform:translateY(-4px);box-shadow:var(--sh2);}
+.feat-icon{font-size:2rem;margin-bottom:1rem;}
+.feat-title{font-size:1rem;font-weight:700;margin-bottom:.4rem;}
+.feat-desc{font-size:13px;color:var(--soft);line-height:1.7;}
+.feat-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:.8rem;}
+.feat-tag{font-size:11px;background:rgba(201,168,76,0.1);color:var(--gold-d);padding:3px 10px;border-radius:999px;font-weight:600;}
+.how{background:var(--white);padding:4rem 2rem;}
+.how-inner{max-width:900px;margin:0 auto;}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px;margin-top:2.5rem;}
+.step{text-align:center;padding:1.5rem;}
+.step-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;font-size:1.1rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;}
+.step-icon{font-size:1.8rem;margin-bottom:.8rem;}
+.step-title{font-size:.95rem;font-weight:700;margin-bottom:.4rem;}
+.step-desc{font-size:13px;color:var(--soft);line-height:1.6;}
+.companions-section{max-width:1100px;margin:0 auto;padding:4rem 2rem;}
+.filter-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:2rem;}
+.fbtn{padding:9px 20px;border-radius:999px;border:1.5px solid var(--border);background:white;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;color:var(--soft);cursor:pointer;transition:all .2s;}
+.fbtn:hover{border-color:var(--gold);color:var(--gold-d);}
+.fbtn.active{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;border-color:transparent;}
+.search-wrap{flex:1;min-width:180px;max-width:260px;position:relative;}
+.search-wrap input{width:100%;padding:9px 14px 9px 38px;border-radius:999px;border:1.5px solid var(--border);font-family:'Tajawal',sans-serif;font-size:13px;outline:none;color:var(--text);background:white;}
+.search-wrap input:focus{border-color:var(--gold);}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--soft);font-size:14px;pointer-events:none;}
+.companions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.ccard{background:var(--white);border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--border);transition:all .3s cubic-bezier(.34,1.56,.64,1);cursor:pointer;position:relative;}
+.ccard:hover{transform:translateY(-6px);box-shadow:var(--sh2);}
+.ccard.gold-tier{border-color:var(--gold);border-width:2px;}
+.ccard-top{padding:1.4rem 1.4rem 0;display:flex;gap:16px;align-items:flex-start;}
+.cavatar{width:80px;height:80px;border-radius:50%;border:3px solid var(--gold);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;}
+.cavatar img{width:100%;height:100%;object-fit:cover;}
+.av-gold{background:linear-gradient(135deg,#F0D080,#C9A84C);color:#3D2B1F;}
+.av-silver{background:linear-gradient(135deg,#E8E8E8,#A8A8A8);color:#2C2C2C;}
+.av-bronze{background:linear-gradient(135deg,#E8C9A0,#B07040);color:white;}
+.cinfo{flex:1;}
+.cname{font-size:1.1rem;font-weight:900;margin-bottom:2px;}
+.cage{font-size:12px;color:var(--soft);margin-bottom:6px;}
+.tbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:11px;font-weight:700;}
+.t-gold{background:linear-gradient(135deg,#F0D080,#C9A84C);color:#3D2B1F;}
+.t-silver{background:linear-gradient(135deg,#E8E8E8,#A8A8A8);color:#2C2C2C;}
+.t-bronze{background:linear-gradient(135deg,#E8C9A0,#B07040);color:white;}
+.crating{font-size:12px;color:var(--gold-d);margin-top:4px;font-weight:700;}
+.ccard-body{padding:1rem 1.4rem;}
+.cdesc{font-size:13px;color:var(--soft);line-height:1.75;margin-bottom:10px;}
+.ctraits{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+.ctrait{font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(201,168,76,0.09);color:var(--gold-d);font-weight:600;}
+.ccard-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;}
+.cmeta-item{background:rgba(61,43,31,0.04);border-radius:10px;padding:8px 10px;}
+.cmeta-label{font-size:10px;color:var(--soft);font-weight:600;margin-bottom:2px;}
+.cmeta-val{font-size:13px;font-weight:700;}
+.ccard-foot{padding:0 1.4rem 1.4rem;display:flex;align-items:center;justify-content:space-between;}
+.cprice{font-size:1.25rem;font-weight:900;color:var(--gold-d);}
+.cprice small{font-size:11px;font-weight:400;color:var(--soft);}
+.cbook{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;border:none;padding:10px 20px;border-radius:999px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.del-btn{position:absolute;top:10px;left:10px;background:rgba(200,40,40,.88);color:white;border:none;width:28px;height:28px;border-radius:50%;font-size:13px;cursor:pointer;display:none;align-items:center;justify-content:center;}
+.admin-on .del-btn{display:flex;}
+/* TESTIMONIALS */
+.test-section{background:var(--white);padding:4rem 2rem;}
+.test-inner{max-width:1100px;margin:0 auto;}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:2.5rem;}
+.tcard{background:var(--bg);border-radius:var(--r2);padding:1.5rem;border:1px solid var(--border);position:relative;}
+.tquote{font-size:2.5rem;color:var(--gold-l);line-height:1;margin-bottom:.3rem;}
+.tstars{color:var(--gold);font-size:14px;margin-bottom:.5rem;}
+.ttext{font-size:14px;color:var(--soft);line-height:1.75;margin-bottom:1rem;}
+.tauthor{display:flex;align-items:center;gap:10px;}
+.tav{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold-d),var(--gold));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:13px;flex-shrink:0;}
+.tname{font-size:13px;font-weight:700;}
+.trel{font-size:11px;color:var(--soft);}
+.tdel{position:absolute;top:10px;left:10px;background:rgba(200,40,40,.85);color:white;border:none;width:26px;height:26px;border-radius:50%;font-size:12px;cursor:pointer;display:none;align-items:center;justify-content:center;}
+.admin-on-t .tdel{display:flex;}
+.add-review-btn{background:var(--bg);border:2px dashed var(--border);border-radius:var(--r2);padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:var(--soft);font-size:14px;font-weight:700;font-family:'Tajawal',sans-serif;transition:all .2s;min-height:180px;}
+.add-review-btn:hover{border-color:var(--gold);color:var(--gold-d);}
+/* FOOTER */
+footer{background:var(--brown);color:rgba(255,255,255,0.75);padding:3rem 2rem 1.5rem;}
+.foot-inner{max-width:1100px;margin:0 auto;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+.foot-logo{font-size:1.4rem;font-weight:900;color:var(--gold-l);margin-bottom:.8rem;}
+.foot-desc{font-size:13px;line-height:1.7;color:rgba(255,255,255,0.6);}
+.foot-col h4{font-size:14px;font-weight:700;color:var(--gold-l);margin-bottom:1rem;}
+.foot-col ul{list-style:none;}
+.foot-col ul li{font-size:13px;margin-bottom:6px;cursor:pointer;}
+.foot-col ul li:hover{color:var(--gold-l);}
+.foot-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:1.2rem;text-align:center;font-size:12px;color:rgba(255,255,255,0.4);}
+/* OVERLAYS */
+.overlay{display:none;position:fixed;inset:0;background:rgba(30,15,5,.65);backdrop-filter:blur(10px);z-index:200;align-items:center;justify-content:center;padding:1.5rem;}
+.overlay.open{display:flex;}
+.modal{background:white;border-radius:28px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;animation:up .3s cubic-bezier(.34,1.56,.64,1);position:relative;}
+.amodal{background:white;border-radius:28px;max-width:620px;width:100%;max-height:92vh;overflow-y:auto;animation:up .3s cubic-bezier(.34,1.56,.64,1);}
+.smodal{background:white;border-radius:24px;max-width:420px;width:100%;animation:up .3s cubic-bezier(.34,1.56,.64,1);padding:2rem;}
+@keyframes up{from{opacity:0;transform:translateY(40px) scale(.95)}to{opacity:1;transform:none}}
+.modal-hero{height:220px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--brown),#7A5A20);position:relative;flex-shrink:0;}
+.modal-av{width:120px;height:120px;border-radius:50%;border:4px solid var(--gold);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:900;}
+.modal-av img{width:100%;height:100%;object-fit:cover;}
+.mclose{position:absolute;top:14px;left:14px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.18);border:none;cursor:pointer;font-size:18px;color:white;display:flex;align-items:center;justify-content:center;}
+.mbody{padding:1.5rem 2rem 2rem;}
+.mname{font-size:1.5rem;font-weight:900;margin-bottom:3px;}
+.mmeta{color:var(--soft);font-size:13px;margin-bottom:.6rem;}
+.mprice{font-size:2rem;font-weight:900;color:var(--gold-d);margin-bottom:1rem;}
+.mtraits{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem;}
+.mdesc{color:var(--soft);font-size:14px;line-height:1.8;margin-bottom:1rem;}
+.minfo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.2rem;}
+.mi{background:rgba(61,43,31,0.04);border-radius:12px;padding:10px 14px;}
+.mi-l{font-size:10px;color:var(--soft);font-weight:600;margin-bottom:3px;}
+.mi-v{font-size:13px;font-weight:700;}
+.mbook{width:100%;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;border:none;padding:15px;border-radius:16px;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;cursor:pointer;}
+.amodal-head{padding:1.5rem 2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.amodal-head h2{font-size:1.2rem;font-weight:900;color:var(--brown);}
+.aclose{background:rgba(61,43,31,0.08);color:var(--brown);border:none;width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.amodal-body{padding:1.5rem 2rem 2rem;}
+.atabs{display:flex;gap:8px;margin-bottom:1.5rem;border-bottom:1px solid var(--border);padding-bottom:1rem;}
+.atab{padding:8px 18px;border-radius:999px;border:none;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;background:rgba(61,43,31,0.06);color:var(--soft);}
+.atab.active{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;}
+.tab-content{display:none;}
+.tab-content.show{display:block;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{display:flex;flex-direction:column;gap:6px;}
+.fg.full{grid-column:1/-1;}
+.fg label{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.5px;}
+.fg input,.fg textarea,.fg select{padding:10px 14px;border-radius:12px;border:1.5px solid var(--border);font-family:'Tajawal',sans-serif;font-size:14px;color:var(--text);background:#FDF8EE;outline:none;transition:border-color .2s;width:100%;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold);}
+.fg textarea{resize:vertical;min-height:80px;}
+.upload-box{border:2px dashed rgba(201,168,76,0.35);border-radius:14px;padding:1.5rem;text-align:center;cursor:pointer;background:#FDF8EE;position:relative;overflow:hidden;}
+.upload-box:hover{border-color:var(--gold);}
+.upload-box input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.uprev-wrap{display:none;flex-direction:column;align-items:center;gap:8px;}
+.uprev{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);}
+.tags-box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-radius:12px;border:1.5px solid var(--border);background:#FDF8EE;min-height:44px;cursor:text;}
+.tchip{background:rgba(201,168,76,0.12);color:var(--gold-d);padding:3px 10px;border-radius:999px;font-size:12px;display:flex;align-items:center;gap:4px;}
+.tchip button{background:none;border:none;cursor:pointer;color:inherit;font-size:14px;line-height:1;padding:0;}
+.tinput{border:none;outline:none;background:none;font-family:'Tajawal',sans-serif;font-size:14px;color:var(--text);min-width:80px;flex:1;}
+.save-btn{width:100%;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;border:none;padding:14px;border-radius:14px;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:1rem;}
+.note{text-align:center;font-size:12px;color:#4CAF50;font-weight:600;margin-top:8px;}
+/* review items in admin */
+.review-list{display:flex;flex-direction:column;gap:12px;}
+.rev-item{background:#FDF8EE;border-radius:14px;padding:1rem 1.2rem;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.rev-info{flex:1;}
+.rev-name{font-size:14px;font-weight:700;margin-bottom:2px;}
+.rev-rel{font-size:12px;color:var(--soft);margin-bottom:4px;}
+.rev-txt{font-size:13px;color:var(--soft);line-height:1.6;}
+.rev-stars{color:var(--gold);font-size:12px;}
+.rev-del{background:rgba(200,40,40,.85);color:white;border:none;padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Tajawal',sans-serif;font-weight:700;flex-shrink:0;}
+/* password modal */
+.pw-modal{background:white;border-radius:24px;max-width:360px;width:100%;padding:2rem;text-align:center;animation:up .3s cubic-bezier(.34,1.56,.64,1);}
+.pw-modal h3{font-size:1.2rem;font-weight:900;margin-bottom:.5rem;}
+.pw-modal p{font-size:13px;color:var(--soft);margin-bottom:1.5rem;}
+.pw-input{width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--border);font-family:'Tajawal',sans-serif;font-size:16px;text-align:center;letter-spacing:4px;outline:none;margin-bottom:1rem;}
+.pw-input:focus{border-color:var(--gold);}
+.pw-btn{width:100%;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;border:none;padding:13px;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer;}
+.pw-err{color:#e53935;font-size:13px;margin-top:8px;display:none;}
+/* book modal */
+.book-modal{background:white;border-radius:24px;max-width:420px;width:100%;animation:up .3s cubic-bezier(.34,1.56,.64,1);padding:2rem;max-height:90vh;overflow-y:auto;}
+.book-modal h3{font-size:1.2rem;font-weight:900;margin-bottom:1.2rem;color:var(--brown);}
+.bform{display:flex;flex-direction:column;gap:12px;}
+.bf{display:flex;flex-direction:column;gap:5px;}
+.bf label{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.5px;}
+.bf input,.bf select,.bf textarea{padding:10px 14px;border-radius:12px;border:1.5px solid var(--border);font-family:'Tajawal',sans-serif;font-size:14px;color:var(--text);outline:none;}
+.bf input:focus,.bf select:focus{border-color:var(--gold);}
+.bf textarea{resize:none;height:70px;}
+.book-submit{width:100%;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;border:none;padding:14px;border-radius:14px;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:.5rem;}
+.confirm-box{text-align:center;padding:2rem 1rem;}
+.confirm-icon{font-size:3.5rem;margin-bottom:1rem;}
+.confirm-box h3{font-size:1.2rem;font-weight:900;margin-bottom:.5rem;}
+.confirm-box p{font-size:14px;color:var(--soft);line-height:1.7;}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(120px);background:var(--brown);color:white;padding:13px 28px;border-radius:999px;font-size:14px;font-weight:600;z-index:999;transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.25);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.stars-select{display:flex;gap:6px;flex-direction:row-reverse;justify-content:flex-end;}
+.stars-select input{display:none;}
+.stars-select label{font-size:1.5rem;cursor:pointer;color:#ccc;}
+.stars-select input:checked ~ label,.stars-select label:hover,.stars-select label:hover ~ label{color:var(--gold);}
+@media(max-width:700px){.foot-grid{grid-template-columns:1fr;}.form-grid{grid-template-columns:1fr;}.fg.full{grid-column:1;}.nav-links{display:none;}.companions-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>📞 920-000-111 &nbsp;|&nbsp; ✉️ <a href="#">info@rafeeq.sa</a></div>
+  <div style="display:flex;gap:20px;"><span>السبت – الخميس: 8ص – 10م</span><span>🇸🇦 المملكة العربية السعودية</span></div>
+</div>
+
+<nav class="main-nav">
+  <div class="nav-logo">🤝 رفيق الوقت</div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="smoothTo('companions')">المرافقون</button>
+    <button class="nav-link" onclick="smoothTo('how')">كيف يعمل</button>
+    <button class="nav-link" onclick="smoothTo('features')">خدماتنا</button>
+    <button class="nav-link" onclick="smoothTo('testimonials')">آراء العملاء</button>
+  </div>
+  <button class="nav-cta" onclick="openBookDirect()">احجز الآن</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">✨ الخدمة الأولى لمرافقة كبار السن في المملكة</div>
+  <h1>رفقة <em>دافئة</em> لكل<br>لحظة تستحق</h1>
+  <p>نوفر لكبار السن مرافقين موثوقين ومدربين لقضاء وقت ممتع — جلسات حوار، نزهات، ومرافقة طبية وأكثر.</p>
+  <div class="hero-btns">
+    <button class="btn-gold" onclick="smoothTo('companions')">تصفح المرافقين</button>
+    <button class="btn-outline" onclick="smoothTo('how')">كيف يعمل؟</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n" id="stat-count">3+</div><div class="hstat-l">مرافق معتمد</div></div>
+    <div class="hstat"><div class="hstat-n">98%</div><div class="hstat-l">نسبة رضا العملاء</div></div>
+    <div class="hstat"><div class="hstat-n">⭐ 4.9</div><div class="hstat-l">متوسط التقييم</div></div>
+    <div class="hstat"><div class="hstat-n">24/7</div><div class="hstat-l">دعم متواصل</div></div>
+  </div>
+</section>
+
+<div class="badges-section">
+  <div class="badges-inner">
+    <h2>لماذا تختار رفيق الوقت؟</h2>
+    <div class="badges-grid" id="badges-grid"></div>
+  </div>
+</div>
+
+<section class="section-wrap" id="features">
+  <div class="section-head">
+    <div class="section-label">خدماتنا</div>
+    <div class="section-title">كل ما يحتاجه كبير السن</div>
+    <div class="section-sub">نقدم طيفاً واسعاً من خدمات المرافقة المصممة خصيصاً لإثراء حياة كبار السن</div>
+  </div>
+  <div class="features-grid" id="features-grid"></div>
+</section>
+
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="section-head">
+      <div class="section-label">الخطوات</div>
+      <div class="section-title">كيف يعمل رفيق الوقت؟</div>
+      <div class="section-sub">أربع خطوات بسيطة تفصلك عن رفيقك المثالي</div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-icon">🔍</div><div class="step-title">تصفح المرافقين</div><div class="step-desc">اختر من قائمتنا المتنوعة من المرافقين المعتمدين</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-icon">📅</div><div class="step-title">احجز الموعد</div><div class="step-desc">حدد الوقت والمدة المناسبة لك بكل مرونة</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-icon">✅</div><div class="step-title">تأكيد فوري</div><div class="step-desc">ستصلك رسالة تأكيد مع تفاصيل الحجز خلال دقائق</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-icon">🤝</div><div class="step-title">استمتع بالرفقة</div><div class="step-desc">يصل رفيقك في الموعد المحدد وتبدأ رحلة ممتعة</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="companions-section" id="companions">
+  <div class="section-head">
+    <div class="section-label">فريقنا</div>
+    <div class="section-title">مرافقونا المعتمدون</div>
+    <div class="section-sub">كل مرافق يجتاز فحصاً دقيقاً ويحمل شهادة تدريب معتمدة</div>
+  </div>
+  <div class="filter-bar">
+    <button class="fbtn active" onclick="doFilter('all',this)">الكل</button>
+    <button class="fbtn" onclick="doFilter('gold',this)">🥇 ذهبية</button>
+    <button class="fbtn" onclick="doFilter('silver',this)">🥈 فضية</button>
+    <button class="fbtn" onclick="doFilter('bronze',this)">🥉 برونزية</button>
+    <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="بحث..." oninput="doSearch(this.value)"/></div>
+    <button class="fbtn" style="margin-right:auto;" onclick="openAdminGate()">⚙️ إدارة</button>
+  </div>
+  <div class="companions-grid" id="companions-grid"></div>
+</section>
+
+<section class="test-section" id="testimonials">
+  <div class="test-inner">
+    <div class="section-head">
+      <div class="section-label">آراء العملاء</div>
+      <div class="section-title">ماذا يقول عملاؤنا؟</div>
+      <div class="section-sub">تجارب حقيقية من عائلات وثقت بخدمة رفيق الوقت</div>
+    </div>
+    <div class="test-grid" id="test-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div><div class="foot-logo">🤝 رفيق الوقت</div><p class="foot-desc">نؤمن بأن كل إنسان يستحق الرفقة الدافئة والاهتمام الصادق — خاصةً في مرحلة الحكمة والتجربة.</p></div>
+      <div class="foot-col"><h4>روابط سريعة</h4><ul><li onclick="smoothTo('companions')">المرافقون</li><li onclick="smoothTo('how')">كيف يعمل</li><li onclick="smoothTo('features')">خدماتنا</li><li onclick="smoothTo('testimonials')">آراء العملاء</li></ul></div>
+      <div class="foot-col"><h4>تواصل معنا</h4><ul><li>📞 920-000-111</li><li>✉️ info@rafeeq.sa</li><li>🕐 8ص – 10م يومياً</li><li>📍 الرياض، المملكة</li></ul></div>
+    </div>
+    <div class="foot-bottom">© 2025 رفيق الوقت — جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<!-- COMPANION DETAIL MODAL -->
+<div class="overlay" id="cmodal" onclick="if(event.target.id==='cmodal')closeOv('cmodal')">
+  <div class="modal">
+    <div class="modal-hero"><button class="mclose" onclick="closeOv('cmodal')">✕</button><div class="modal-av" id="m-av"></div></div>
+    <div class="mbody">
+      <div class="mname" id="m-name"></div><div class="mmeta" id="m-meta"></div>
+      <div class="mprice" id="m-price"></div><div class="mtraits" id="m-traits"></div>
+      <div class="minfo-grid" id="m-info"></div><p class="mdesc" id="m-desc"></p>
+      <button class="mbook" id="m-book-btn">📅 احجز الآن</button>
+    </div>
+  </div>
+</div>
+
+<!-- PASSWORD MODAL -->
+<div class="overlay" id="pw-ov" onclick="if(event.target.id==='pw-ov')closeOv('pw-ov')">
+  <div class="pw-modal">
+    <div style="font-size:2.5rem;margin-bottom:.8rem;">🔐</div>
+    <h3>لوحة الإدارة</h3>
+    <p>أدخل كلمة المرور للوصول إلى لوحة التحكم</p>
+    <input class="pw-input" type="password" id="pw-in" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPW()"/>
+    <button class="pw-btn" onclick="checkPW()">دخول</button>
+    <div class="pw-err" id="pw-err">كلمة المرور غير صحيحة ❌</div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="overlay" id="admin-ov" onclick="if(event.target.id==='admin-ov')closeOv('admin-ov')">
+  <div class="amodal">
+    <div class="amodal-head">
+      <h2>⚙️ لوحة الإدارة</h2>
+      <button class="aclose" onclick="closeOv('admin-ov')">✕</button>
+    </div>
+    <div class="amodal-body">
+      <div class="atabs">
+        <button class="atab active" onclick="showTab('tab-companion',this)">➕ إضافة مرافق</button>
+        <button class="atab" onclick="showTab('tab-review',this)">💬 إدارة الآراء</button>
+        <button class="atab" onclick="showTab('tab-badges',this)">🏷️ المميزات</button>
+        <button class="atab" onclick="showTab('tab-feats',this)">📋 الخدمات</button>
+      </div>
+
+      <!-- TAB: ADD COMPANION -->
+      <div class="tab-content show" id="tab-companion">
+        <div class="form-grid">
+          <div class="fg"><label>الاسم الكامل</label><input type="text" id="fn" placeholder="أحمد محمد العمري"/></div>
+          <div class="fg"><label>العمر</label><input type="number" id="fa" placeholder="28" min="18" max="65"/></div>
+          <div class="fg"><label>الباقة</label><select id="ft"><option value="gold">🥇 ذهبية</option><option value="silver">🥈 فضية</option><option value="bronze">🥉 برونزية</option></select></div>
+          <div class="fg"><label>السعر (ريال/ساعة)</label><input type="number" id="fp" placeholder="150"/></div>
+          <div class="fg"><label>التقييم</label><select id="fr"><option>5.0</option><option>4.9</option><option>4.8</option><option>4.7</option><option>4.5</option></select></div>
+          <div class="fg"><label>سنوات الخبرة</label><input type="number" id="fexp" placeholder="3"/></div>
+          <div class="fg"><label>المنطقة</label><input type="text" id="floc" placeholder="الرياض"/></div>
+          <div class="fg"><label>الجنس</label><select id="fgen"><option>ذكر</option><option>أنثى</option></select></div>
+          <div class="fg full"><label>الوصف الكامل</label><textarea id="fdesc" placeholder="اكتب وصفاً تفصيلياً..."></textarea></div>
+          <div class="fg full"><label>الصفات (Enter للإضافة)</label><div class="tags-box" id="tags-box" onclick="document.getElementById('tfield').focus()"><input class="tinput" id="tfield" placeholder="أضف صفة..." onkeydown="addTag(event)"/></div></div>
+          <div class="fg full"><label>الخدمات (Enter للإضافة)</label><div class="tags-box" id="svcs-box" onclick="document.getElementById('sfield').focus()"><input class="tinput" id="sfield" placeholder="مثال: مرافقة طبية..." onkeydown="addSvc(event)"/></div></div>
+          <div class="fg full"><label>الصورة الشخصية</label>
+            <div class="upload-box"><input type="file" accept="image/*" id="fimg" onchange="prevImg(event)"/>
+              <div id="udef"><div style="font-size:2rem;margin-bottom:.4rem;">📷</div><p style="font-size:13px;color:var(--soft);">انقر لرفع الصورة</p></div>
+              <div class="uprev-wrap" id="uprev-wrap"><img class="uprev" id="uprev-img" src="" alt=""/><p style="font-size:13px;color:#4CAF50;font-weight:700;">✓ تم رفع الصورة</p></div>
+            </div>
+          </div>
+        </div>
+        <button class="save-btn" onclick="addCompanion()">✅ إضافة المرافق وحفظه</button>
+        <p class="note">💾 البيانات تُحفظ تلقائياً ولا تختفي</p>
+      </div>
+
+      <!-- TAB: REVIEWS -->
+      <div class="tab-content" id="tab-review">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <h3 style="font-size:1rem;font-weight:700;color:var(--brown);">آراء العملاء الحالية</h3>
+          <button onclick="openAddReview()" style="background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;border:none;padding:8px 18px;border-radius:999px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;">+ إضافة رأي</button>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </div>
+
+      <!-- TAB: BADGES -->
+      <div class="tab-content" id="tab-badges">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <h3 style="font-size:1rem;font-weight:700;color:var(--brown);">قائمة المميزات</h3>
+          <button onclick="addBadgeAdmin()" style="background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;border:none;padding:8px 18px;border-radius:999px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;">+ إضافة ميزة</button>
+        </div>
+        <div id="badges-admin-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+      <!-- TAB: FEATURES -->
+      <div class="tab-content" id="tab-feats">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <h3 style="font-size:1rem;font-weight:700;color:var(--brown);">قائمة الخدمات</h3>
+          <button onclick="addFeatAdmin()" style="background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;border:none;padding:8px 18px;border-radius:999px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;">+ إضافة خدمة</button>
+        </div>
+        <div id="feats-admin-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD REVIEW MODAL -->
+<div class="overlay" id="rev-ov" onclick="if(event.target.id==='rev-ov')closeOv('rev-ov')">
+  <div class="smodal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;">
+      <h3 style="font-size:1.1rem;font-weight:900;color:var(--brown);">💬 إضافة رأي عميل</h3>
+      <button onclick="closeOv('rev-ov')" style="background:rgba(61,43,31,0.08);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="fg"><label>اسم العميل</label><input type="text" id="rname" placeholder="أم محمد"/></div>
+      <div class="fg"><label>صلة القرابة / الوصف</label><input type="text" id="rrel" placeholder="عن والدها البالغ 78 عاماً"/></div>
+      <div class="fg"><label>التقييم</label>
+        <div class="stars-select">
+          <input type="radio" id="s5" name="stars" value="5" checked/><label for="s5">★</label>
+          <input type="radio" id="s4" name="stars" value="4"/><label for="s4">★</label>
+          <input type="radio" id="s3" name="stars" value="3"/><label for="s3">★</label>
+          <input type="radio" id="s2" name="stars" value="2"/><label for="s2">★</label>
+          <input type="radio" id="s1" name="stars" value="1"/><label for="s1">★</label>
+        </div>
+      </div>
+      <div class="fg"><label>نص الرأي</label><textarea id="rtext" style="resize:none;height:90px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--border);font-family:'Tajawal',sans-serif;font-size:14px;outline:none;width:100%;background:#FDF8EE;" placeholder="اكتب تجربة العميل هنا..."></textarea></div>
+      <button onclick="saveReview()" style="background:linear-gradient(135deg,var(--gold-d),var(--gold));color:white;border:none;padding:13px;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer;">✅ حفظ الرأي</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOK MODAL -->
+<div class="overlay" id="book-ov" onclick="if(event.target.id==='book-ov')closeOv('book-ov')">
+  <div class="book-modal">
+    <h3 id="book-title">📅 احجز مرافقاً</h3>
+    <div id="book-wrap">
+      <div class="bform">
+        <div class="bf"><label>اسمك الكامل</label><input type="text" id="bname" placeholder="محمد العمري"/></div>
+        <div class="bf"><label>رقم الجوال</label><input type="tel" id="bphone" placeholder="05xxxxxxxx"/></div>
+        <div class="bf"><label>تاريخ الحجز</label><input type="date" id="bdate"/></div>
+        <div class="bf"><label>المدة</label><select id="bdur"><option>ساعة واحدة</option><option>ساعتان</option><option>3 ساعات</option><option>نصف يوم (4-5 ساعات)</option><option>يوم كامل</option></select></div>
+        <div class="bf"><label>نوع الخدمة</label><select id="btype"><option>جلسة حوار وأنس</option><option>مرافقة طبية</option><option>نزهة خارجية</option><option>مرافقة للتسوق</option><option>قراءة وترفيه</option><option>أخرى</option></select></div>
+        <div class="bf"><label>ملاحظات</label><textarea id="bnotes" placeholder="أي تفاصيل مهمة..."></textarea></div>
+        <button class="book-submit" onclick="submitBook()">تأكيد الحجز ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─── KEYS ─── */
+const KC='rafeeq_companions_v4', KB='rafeeq_badges_v2', KF='rafeeq_feats_v2', KR='rafeeq_reviews_v2';
+const PW='admin123';
+
+/* ─── DEFAULTS ─── */
+const DC=[
+  {id:1,name:'خالد العمري',age:32,tier:'gold',price:200,rating:'4.9',exp:4,loc:'الرياض',gen:'ذكر',desc:'مرافق محترف بخبرة 4 سنوات في العمل مع كبار السن. يتميز بشخصيته الدافئة وقدرته الفائقة على الاستماع وخلق جو من الأمان والطمأنينة. حاصل على شهادة في الدعم النفسي الاجتماعي وتدريب إسعافات أولية.',traits:['دافئ','صبور','مثقف','مرح','متعاطف'],svcs:['جلسات حوار','مرافقة طبية','نزهات','قراءة'],img:null},
+  {id:2,name:'سعد الغامدي',age:27,tier:'silver',price:130,rating:'4.8',exp:2,loc:'جدة',gen:'ذكر',desc:'شاب نشيط وحيوي يحب مرافقة كبار السن في الأنشطة الخارجية. يجيد قيادة السيارة ولديه خبرة في التعامل مع ذوي الاحتياجات الخاصة.',traits:['نشيط','منظم','لطيف','موثوق','مرن'],svcs:['نزهات','تسوق','مرافقة طبية'],img:null},
+  {id:3,name:'فيصل الدوسري',age:35,tier:'bronze',price:90,rating:'4.7',exp:1,loc:'الدمام',gen:'ذكر',desc:'رجل هادئ ومتأمل يتقن فن الجلسات الأدبية والنقاشات الثرية. حاصل على شهادة في اللغة العربية ويتمتع بثقافة واسعة.',traits:['هادئ','مثقف','أدبي','صادق','وقور'],svcs:['جلسات حوار','قراءة','شعر وأدب'],img:null},
+];
+const DB=[
+  {id:1,icon:'✅',text:'مرافقون موثوقون ومعتمدون'},{id:2,icon:'🛡️',text:'آمن ومضمون 100%'},
+  {id:3,icon:'🕐',text:'مرن بأوقاتك تماماً'},{id:4,icon:'🎓',text:'مدربون تدريباً احترافياً'},
+  {id:5,icon:'❤️',text:'رعاية من القلب'},{id:6,icon:'📋',text:'فحص أمني شامل'},
+  {id:7,icon:'🚗',text:'يصلك لباب بيتك'},{id:8,icon:'💬',text:'تواصل مستمر مع العائلة'},
+];
+const DFT=[
+  {icon:'🧠',title:'دعم نفسي واجتماعي',desc:'مرافقون مدربون على تقديم الدعم العاطفي والنفسي لكبار السن ومساعدتهم على التغلب على الوحدة.',tags:['جلسات حوار','استماع نشط','دعم معنوي']},
+  {icon:'🏥',title:'مرافقة طبية',desc:'نرافق كبير السن في زياراته الطبية، نساعد في فهم تعليمات الطبيب ونتابع جدول الأدوية.',tags:['مواعيد طبية','أدوية','متابعة صحية']},
+  {icon:'🌿',title:'نزهات وأنشطة خارجية',desc:'جولات منتظمة في الحدائق والأماكن المفضلة لتعزيز النشاط البدني والمزاج الإيجابي.',tags:['نزهات','هواء طلق','نشاط بدني']},
+  {icon:'📚',title:'قراءة وترفيه',desc:'جلسات قراءة وسرد القصص ومشاهدة البرامج المفضلة.',tags:['كتب','قصص','ترفيه']},
+  {icon:'🛒',title:'مساعدة في التسوق',desc:'مرافقة لرحلات التسوق وقضاء الأعمال اليومية بأمان.',tags:['تسوق','أعمال يومية','مشاوير']},
+  {icon:'🍽️',title:'رفقة وجبات',desc:'مشاركة وجبات الطعام والجلسات المسائية الهادئة.',tags:['قهوة','وجبات','جلسات']},
+];
+const DR=[
+  {id:1,name:'أم محمد',rel:'عن والدها البالغ 78 عاماً',stars:5,text:'كان خالد صبوراً جداً مع والدي، يجلس معه ساعات ويسمع قصصه بكل اهتمام. الله يجزاه خير على هذه الخدمة الرائعة.'},
+  {id:2,name:'فهد العتيبي',rel:'ابن العميلة',stars:5,text:'والدتي كانت وحيدة بعد سفر إخوتي. الآن مع رفيق الوقت أصبح وجهها يضحك كل يوم. خدمة من القلب.'},
+  {id:3,name:'نورة السلمي',rel:'ابنة العميل',stars:4,text:'الخدمة ممتازة والمرافق محترم جداً. يساعد والدي في التنقل للمستشفى ويهتم به كأنه من أهله.'},
+];
+
+function load(k,def){try{const s=localStorage.getItem(k);if(s)return JSON.parse(s);}catch(e){}return JSON.parse(JSON.stringify(def));}
+function save(k,d){try{localStorage.setItem(k,JSON.stringify(d));return true;}catch(e){return false;}}
+
+let companions=load(KC,DC), badges=load(KB,DB), feats=load(KF,DFT), reviews=load(KR,DR);
+let adminMode=false, tags=[], svcs=[], imgData=null, curFilter='all', searchQ='', bookFor=null;
+
+/* ─── HELPERS ─── */
+function init(n){const p=n.trim().split(' ');return p.length>=2?p[0][0]+p[1][0]:p[0].substring(0,2);}
+function avCls(t){return t==='gold'?'av-gold':t==='silver'?'av-silver':'av-bronze';}
+function tBadge(t){if(t==='gold')return'<span class="tbadge t-gold">🥇 ذهبية</span>';if(t==='silver')return'<span class="tbadge t-silver">🥈 فضية</span>';return'<span class="tbadge t-bronze">🥉 برونزية</span>';}
+function tName(t){return t==='gold'?'ذهبية':t==='silver'?'فضية':'برونزية';}
+function stars(n){return'★'.repeat(n)+'☆'.repeat(5-n);}
+function smoothTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+function openOv(id){document.getElementById(id).classList.add('open');}
+function closeOv(id){document.getElementById(id).classList.remove('open');}
+
+/* ─── RENDER BADGES ─── */
+function renderBadges(){
+  const g=document.getElementById('badges-grid');
+  g.innerHTML=badges.map(b=>`<div class="badge-item"><div class="badge-icon">${b.icon}</div><div class="badge-text">${b.text}</div></div>`).join('');
+  const al=document.getElementById('badges-admin-list');
+  if(!al)return;
+  al.innerHTML=badges.map(b=>`
+    <div style="display:flex;align-items:center;gap:10px;background:#FDF8EE;border-radius:12px;padding:10px 14px;border:1px solid var(--border);">
+      <span style="font-size:1.4rem;">${b.icon}</span>
+      <span style="flex:1;font-size:14px;font-weight:600;">${b.text}</span>
+      <button onclick="editBadge(${b.id})" style="background:rgba(201,168,76,0.15);color:var(--gold-d);border:none;padding:5px 12px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Tajawal',sans-serif;font-weight:700;">تعديل</button>
+      <button onclick="delBadge(${b.id})" style="background:rgba(200,40,40,.85);color:white;border:none;padding:5px 12px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Tajawal',sans-serif;font-weight:700;">حذف</button>
+    </div>`).join('');
+}
+function addBadgeAdmin(){const icon=prompt('رمز الميزة (إيموجي):','🌟');if(!icon)return;const text=prompt('نص الميزة:','');if(!text)return;badges.push({id:Date.now(),icon,text});save(KB,badges);renderBadges();toast('✅ تم إضافة الميزة');}
+function delBadge(id){if(!confirm('حذف هذه الميزة؟'))return;badges=badges.filter(b=>b.id!==id);save(KB,badges);renderBadges();toast('🗑️ تم الحذف');}
+function editBadge(id){const b=badges.find(x=>x.id===id);const t=prompt('تعديل النص:',b.text);if(t){b.text=t;save(KB,badges);renderBadges();toast('✅ تم التعديل');}}
+
+/* ─── RENDER FEATURES ─── */
+function renderFeats(){
+  document.getElementById('features-grid').innerHTML=feats.map(f=>`
+    <div class="feat-card"><div class="feat-icon">${f.icon}</div><div class="feat-title">${f.title}</div><div class="feat-desc">${f.desc}</div><div class="feat-tags">${(f.tags||[]).map(t=>`<span class="feat-tag">${t}</span>`).join('')}</div></div>`).join('');
+  const fl=document.getElementById('feats-admin-list');
+  if(!fl)return;
+  fl.innerHTML=feats.map((f,i)=>`
+    <div style="display:flex;align-items:center;gap:10px;background:#FDF8EE;border-radius:12px;padding:10px 14px;border:1px solid var(--border);">
+      <span style="font-size:1.4rem;">${f.icon}</span>
+      <span style="flex:1;font-size:14px;font-weight:700;">${f.title}</span>
+      <button onclick="editFeat(${i})" style="background:rgba(201,168,76,0.15);color:var(--gold-d);border:none;padding:5px 12px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Tajawal',sans-serif;font-weight:700;">تعديل</button>
+      <button onclick="delFeat(${i})" style="background:rgba(200,40,40,.85);color:white;border:none;padding:5px 12px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Tajawal',sans-serif;font-weight:700;">حذف</button>
+    </div>`).join('');
+}
+function addFeatAdmin(){const icon=prompt('رمز الخدمة:','🌟');if(!icon)return;const title=prompt('اسم الخدمة:','');if(!title)return;const desc=prompt('وصف الخدمة:','');if(!desc)return;feats.push({icon,title,desc,tags:[]});save(KF,feats);renderFeats();toast('✅ تم إضافة الخدمة');}
+function delFeat(i){if(!confirm('حذف هذه الخدمة؟'))return;feats.splice(i,1);save(KF,feats);renderFeats();toast('🗑️ تم الحذف');}
+function editFeat(i){const f=feats[i];const t=prompt('العنوان:',f.title);if(!t)return;const d=prompt('الوصف:',f.desc);if(!d)return;f.title=t;f.desc=d;save(KF,feats);renderFeats();toast('✅ تم التعديل');}
+
+/* ─── RENDER REVIEWS ─── */
+function renderReviews(){
+  const g=document.getElementById('test-grid');
+  g.innerHTML=reviews.map(r=>`
+    <div class="tcard">
+      <div class="tquote">"</div>
+      <div class="tstars">${stars(r.stars)}</div>
+      <div class="ttext">${r.text}</div>
+      <div class="tauthor"><div class="tav">${r.name.substring(0,2)}</div><div><div class="tname">${r.name}</div><div class="trel">${r.rel}</div></div></div>
+    </div>`).join('');
+  const rl=document.getElementById('review-list');
+  if(!rl)return;
+  rl.innerHTML=reviews.length?reviews.map(r=>`
+    <div class="rev-item">
+      <div class="rev-info">
+        <div class="rev-stars">${stars(r.stars)}</div>
+        <div class="rev-name">${r.name}</div>
+        <div class="rev-rel">${r.rel}</div>
+        <div class="rev-txt">${r.text}</div>
+      </div>
+      <button class="rev-del" onclick="delReview(${r.id})">حذف</button>
+    </div>`).join(''):'<p style="color:var(--soft);font-size:14px;">لا توجد آراء بعد.</p>';
+}
+function openAddReview(){openOv('rev-ov');}
+function saveReview(){
+  const name=document.getElementById('rname').value.trim();
+  const rel=document.getElementById('rrel').value.trim();
+  const text=document.getElementById('rtext').value.trim();
+  const stars=parseInt(document.querySelector('input[name="stars"]:checked')?.value||5);
+  if(!name||!text){toast('⚠️ أدخل الاسم والنص');return;}
+  reviews.unshift({id:Date.now(),name,rel,stars,text});
+  save(KR,reviews);renderReviews();closeOv('rev-ov');
+  document.getElementById('rname').value='';document.getElementById('rrel').value='';document.getElementById('rtext').value='';
+  toast('✅ تم إضافة الرأي');
+}
+function delReview(id){if(!confirm('حذف هذا الرأي؟'))return;reviews=reviews.filter(r=>r.id!==id);save(KR,reviews);renderReviews();toast('🗑️ تم الحذف');}
+
+/* ─── RENDER COMPANIONS ─── */
+function renderGrid(){
+  const list=companions.filter(c=>{
+    const mt=curFilter==='all'||c.tier===curFilter;
+    const ms=!searchQ||c.name.includes(searchQ)||(c.traits||[]).some(t=>t.includes(searchQ));
+    return mt&&ms;
+  });
+  document.getElementById('stat-count').textContent=companions.length+'+';
+  const g=document.getElementById('companions-grid');
+  if(!list.length){g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--soft);">🔍 لا توجد نتائج</div>`;return;}
+  g.innerHTML=list.map(c=>`
+    <div class="ccard${c.tier==='gold'?' gold-tier':''}" onclick="openCard(${c.id})">
+      <button class="del-btn" onclick="event.stopPropagation();delC(${c.id})">✕</button>
+      <div class="ccard-top">
+        <div class="cavatar ${c.img?'':''+avCls(c.tier)}">${c.img?`<img src="${c.img}" alt="${c.name}"/>`:`${init(c.name)}`}</div>
+        <div class="cinfo">
+          <div class="cname">${c.name}</div>
+          <div class="cage">${c.age} سنة — ${c.loc||'المملكة'}</div>
+          ${tBadge(c.tier)}
+          <div class="crating">⭐ ${c.rating||'4.9'} — ${c.exp||'1'}+ سنة خبرة</div>
+        </div>
+      </div>
+      <div class="ccard-body">
+        <p class="cdesc">${c.desc.substring(0,110)}${c.desc.length>110?'...':''}</p>
+        <div class="ctraits">${(c.traits||[]).map(t=>`<span class="ctrait">${t}</span>`).join('')}</div>
+        <div class="ccard-meta">
+          <div class="cmeta-item"><div class="cmeta-label">الجنس</div><div class="cmeta-val">${c.gen||'ذكر'}</div></div>
+          <div class="cmeta-item"><div class="cmeta-label">الخبرة</div><div class="cmeta-val">${c.exp||'1'} سنة</div></div>
+          <div class="cmeta-item"><div class="cmeta-label">الباقة</div><div class="cmeta-val">${tName(c.tier)}</div></div>
+          <div class="cmeta-item"><div class="cmeta-label">المنطقة</div><div class="cmeta-val">${c.loc||'الرياض'}</div></div>
+        </div>
+      </div>
+      <div class="ccard-foot">
+        <div class="cprice">${c.price} <small>ريال/ساعة</small></div>
+        <button class="cbook" onclick="event.stopPropagation();openBook(${c.id})">📅 احجز</button>
+      </div>
+    </div>`).join('');
+}
+function doFilter(t,btn){curFilter=t;document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderGrid();}
+function doSearch(q){searchQ=q;renderGrid();}
+function openCard(id){
+  const c=companions.find(x=>x.id===id);
+  const av=document.getElementById('m-av');
+  if(c.img){av.innerHTML=`<img src="${c.img}" alt="${c.name}"/>`;av.style.background='none';}
+  else{av.innerHTML=init(c.name);av.className='modal-av '+avCls(c.tier);}
+  document.getElementById('m-name').textContent=c.name;
+  document.getElementById('m-meta').textContent=`${c.age} سنة · ${c.gen||'ذكر'} · ${c.loc||'المملكة'} · باقة ${tName(c.tier)}`;
+  document.getElementById('m-price').textContent=c.price+' ريال / ساعة';
+  document.getElementById('m-traits').innerHTML=(c.traits||[]).map(t=>`<span class="ctrait">${t}</span>`).join('');
+  document.getElementById('m-info').innerHTML=`
+    <div class="mi"><div class="mi-l">التقييم</div><div class="mi-v">⭐ ${c.rating||'4.9'}</div></div>
+    <div class="mi"><div class="mi-l">الخبرة</div><div class="mi-v">${c.exp||'1'} سنة</div></div>
+    <div class="mi"><div class="mi-l">الخدمات</div><div class="mi-v">${(c.svcs||[]).join('، ')||'متنوعة'}</div></div>
+    <div class="mi"><div class="mi-l">المنطقة</div><div class="mi-v">${c.loc||'الرياض'}</div></div>`;
+  document.getElementById('m-desc').textContent=c.desc;
+  document.getElementById('m-book-btn').onclick=()=>{closeOv('cmodal');openBook(id);};
+  openOv('cmodal');
+}
+function delC(id){if(!confirm('حذف هذا المرافق؟'))return;companions=companions.filter(c=>c.id!==id);save(KC,companions);renderGrid();toast('🗑️ تم الحذف');}
+
+/* ─── ADMIN ─── */
+function openAdminGate(){openOv('pw-ov');document.getElementById('pw-in').value='';document.getElementById('pw-err').style.display='none';}
+function checkPW(){
+  if(document.getElementById('pw-in').value===PW){
+    closeOv('pw-ov');adminMode=true;
+    document.getElementById('companions-grid').classList.add('admin-on');
+    renderBadges();renderFeats();renderReviews();renderGrid();
+    openOv('admin-ov');toast('✅ مرحباً بك في لوحة الإدارة');
+  } else {document.getElementById('pw-err').style.display='block';}
+}
+function showTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('show'));
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('show');btn.classList.add('active');
+  if(id==='tab-review')renderReviews();
+  if(id==='tab-badges')renderBadges();
+  if(id==='tab-feats')renderFeats();
+}
+
+/* ─── ADD COMPANION ─── */
+function addTag(e){if(e.key==='Enter'||e.key===','){e.preventDefault();const v=e.target.value.trim();if(v&&!tags.includes(v)){tags.push(v);renderTags();}e.target.value='';}}
+function addSvc(e){if(e.key==='Enter'||e.key===','){e.preventDefault();const v=e.target.value.trim();if(v&&!svcs.includes(v)){svcs.push(v);renderSvcs();}e.target.value='';}}
+function renderTags(){const b=document.getElementById('tags-box'),f=document.getElementById('tfield');b.innerHTML='';tags.forEach((t,i)=>{const s=document.createElement('span');s.className='tchip';s.innerHTML=`${t}<button onclick="rmTag(${i})">×</button>`;b.appendChild(s);});b.appendChild(f);}
+function renderSvcs(){const b=document.getElementById('svcs-box'),f=document.getElementById('sfield');b.innerHTML='';svcs.forEach((t,i)=>{const s=document.createElement('span');s.className='tchip';s.innerHTML=`${t}<button onclick="rmSvc(${i})">×</button>`;b.appendChild(s);});b.appendChild(f);}
+function rmTag(i){tags.splice(i,1);renderTags();}
+function rmSvc(i){svcs.splice(i,1);renderSvcs();}
+function prevImg(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement('canvas');const M=400;let w=img.width,h=img.height;
+      if(w>h){if(w>M){h=h*(M/w);w=M;}}else{if(h>M){w=w*(M/h);h=M;}}
+      c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+      imgData=c.toDataURL('image/jpeg',.8);
+      document.getElementById('uprev-img').src=imgData;
+      document.getElementById('udef').style.display='none';
+      document.getElementById('uprev-wrap').style.display='flex';
+    };img.src=ev.target.result;
+  };reader.readAsDataURL(file);
+}
+function addCompanion(){
+  const name=document.getElementById('fn').value.trim();
+  const age=parseInt(document.getElementById('fa').value);
+  const tier=document.getElementById('ft').value;
+  const price=parseInt(document.getElementById('fp').value);
+  const rating=document.getElementById('fr').value;
+  const exp=parseInt(document.getElementById('fexp').value)||0;
+  const loc=document.getElementById('floc').value.trim()||'المملكة';
+  const gen=document.getElementById('fgen').value;
+  const desc=document.getElementById('fdesc').value.trim();
+  if(!name||!age||!price||!desc){toast('⚠️ يرجى تعبئة جميع الحقول');return;}
+  companions.unshift({id:Date.now(),name,age,tier,price,rating,exp,loc,gen,desc,traits:[...tags],svcs:[...svcs],img:imgData});
+  const ok=save(KC,companions);
+  ['fn','fa','fp','fdesc','floc'].forEach(id=>document.getElementById(id).value='');
+  tags=[];svcs=[];renderTags();renderSvcs();imgData=null;
+  document.getElementById('fimg').value='';
+  document.getElementById('udef').style.display='block';
+  document.getElementById('uprev-wrap').style.display='none';
+  renderGrid();
+  toast(ok?'✅ تم إضافة المرافق وحفظه!':'✅ تمت الإضافة');
+}
+
+/* ─── BOOKING ─── */
+function openBook(id){
+  bookFor=id;
+  const c=companions.find(x=>x.id===id);
+  document.getElementById('book-title').textContent=c?`📅 حجز مع ${c.name}`:'📅 احجز مرافقاً';
+  openOv('book-ov');
+}
+function openBookDirect(){bookFor=null;document.getElementById('book-title').textContent='📅 احجز مرافقاً';openOv('book-ov');}
+function submitBook(){
+  const name=document.getElementById('bname').value.trim();
+  const phone=document.getElementById('bphone').value.trim();
+  const date=document.getElementById('bdate').value;
+  if(!name||!phone||!date){toast('⚠️ أدخل الاسم والجوال والتاريخ');return;}
+  const c=bookFor?companions.find(x=>x.id===bookFor):null;
+  document.getElementById('book-wrap').innerHTML=`
+    <div class="confirm-box">
+      <div class="confirm-icon">🎉</div>
+      <h3>تم استلام طلب حجزك!</h3>
+      <p>شكراً ${name}، سيتواصل معك فريقنا على رقم ${phone} خلال ساعة${c?' لتأكيد الحجز مع '+c.name:''}.<br><br>نتمنى لكم وقتاً ممتعاً! 🤝</p>
+      <button class="book-submit" style="margin-top:1.5rem" onclick="closeOv('book-ov');resetBook()">حسناً</button>
+    </div>`;
+}
+function resetBook(){document.getElementById('book-wrap').innerHTML=`<div class="bform"><div class="bf"><label>اسمك الكامل</label><input type="text" id="bname" placeholder="محمد العمري"/></div><div class="bf"><label>رقم الجوال</label><input type="tel" id="bphone" placeholder="05xxxxxxxx"/></div><div class="bf"><label>تاريخ الحجز</label><input type="date" id="bdate"/></div><div class="bf"><label>المدة</label><select id="bdur"><option>ساعة واحدة</option><option>ساعتان</option><option>3 ساعات</option><option>نصف يوم (4-5 ساعات)</option><option>يوم كامل</option></select></div><div class="bf"><label>نوع الخدمة</label><select id="btype"><option>جلسة حوار وأنس</option><option>مرافقة طبية</option><option>نزهة خارجية</option><option>مرافقة للتسوق</option><option>قراءة وترفيه</option><option>أخرى</option></select></div><div class="bf"><label>ملاحظات</label><textarea id="bnotes" placeholder="أي تفاصيل مهمة..."></textarea></div><button class="book-submit" onclick="submitBook()">تأكيد الحجز ✓</button></div>`;}
+
+/* ─── TOAST ─── */
+let tt;
+function toast(msg){clearTimeout(tt);const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');tt=setTimeout(()=>t.classList.remove('show'),3000);}
+
+/* ─── INIT ─── */
+renderBadges();renderFeats();renderReviews();renderGrid();
+</script>
+</body>
+</html>
